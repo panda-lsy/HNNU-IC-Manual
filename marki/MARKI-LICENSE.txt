@@ -1,7 +1,7 @@
 Marki — upstream attribution and license
 Upstream: https://github.com/Limnov/Marki
 Source revision: 526dcbc4b986db8107e16e54d2833ca122e5eb60
-The upstream README credits Freakz3z and declares MIT. The maintainer confirmed that Marki is MIT licensed. No separate historic copyright-year notice was located; existing copyright remains with the original copyright holders.
+The upstream README credits Freakz3z and declares MIT. The adopting HNNU-Wiki maintainer confirmed that Marki is MIT licensed on 2026-12-26. No separate historic copyright-year notice was located; existing copyright remains with the original copyright holders.
 The original upstream README is retained as UPSTREAM-README.md in source.
 HNNU-Wiki adaptations by the HNNU-Wiki maintainers.
 This notice covers the Marki software adaptation, not third-party educational materials or branding.

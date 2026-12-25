@@ -2,7 +2,7 @@
 
 Marki's React and TypeScript shell is independently adapted from Limnov/Marki
 commit 526dcbc4b986db8107e16e54d2833ca122e5eb60, with the original README and
-MIT license notice retained. Marki maintainer confirmed MIT. No third-party
+MIT license notice retained. The upstream README declares MIT; the adopting HNNU-Wiki maintainer confirmed this license. No third-party
 branding asset was copied; the HNNU adaptation uses a simple textual logo.
 
 **Data flow:** the original reviewed Python Pages builder renders and validates
