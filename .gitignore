@@ -1,2 +1,4 @@
-# gitbook_cli目录
-_book/
+.DS_Store
+Thumbs.db
+.env
+.env.*

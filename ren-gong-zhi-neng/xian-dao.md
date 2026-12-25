@@ -46,7 +46,7 @@
 
 ### 综合关系图示
 
-![关系图](<../.gitbook/assets/image01 (1).png>)
+![关系图](../.gitbook/assets/image01%20%281%29.png)
 
 ### 总结
 

@@ -1,6 +1,6 @@
 # 选择 IDE
 
-在 [入门编程语言](../Basic/Quick-Start.md) 中提到了以下内容：
+在 [入门编程语言](../技术栈/快速开始/学习路线图.md) 中提到了以下内容：
 
 * [C++在线编辑器](https://www.runoob.com/try/runcode.php?filename=helloworld\&type=cpp)
 * [Dev-C++：适合初学者的IDE](https://sourceforge.net/projects/orwelldevcpp/)
@@ -83,6 +83,6 @@
 
 有的同学可能会问，能不能一次性下载所有的IDE以备后面的学习和开发使用。答案当然是肯定的，但是不同的 IDE 间可能会出现一些问题，比如如果先下载了 VS 后再去 VSCode 中使用 C/C++就可能会出现一些问题，需要额外的花时间去解决。这当然不是什么非常大的事情，但是还是建议大家根据自己的需求来选择适合自己的 IDE。
 
-同时某人强推下图 ![JetBrains IDEs](<../.gitbook/assets/image02 (1).png>)
+同时某人强推下图 ![JetBrains IDEs](../.gitbook/assets/image02%20%281%29.png)
 
 ## [更多的代码编辑器](https://oi-wiki.org/tools/)

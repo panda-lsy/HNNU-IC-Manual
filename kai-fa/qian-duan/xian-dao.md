@@ -111,7 +111,7 @@
 
 这里晒一个简单的个人主页，仅由 HTML、CSS、JavaScript 编写。
 
-![简单的个人主页](<../../.gitbook/assets/image01 (2).png>)
+![简单的个人主页](../../.gitbook/assets/image01%20%282%29.png)
 
 文件结构如下：
 

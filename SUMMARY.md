@@ -1,72 +1,120 @@
-# Table of contents
-
-## 关于手册
-
+## 关于
 * [README](README.md)
-* [联系方式](guan-yu-shou-ce/lian-xi-fang-shi.md)
-* [如何提交 PR](guan-yu-shou-ce/ru-he-ti-jiao-pr.md)
-* [免责声明](guan-yu-shou-ce/mian-ze-sheng-ming.md)
-* [一些闲话-来自Freak](guan-yu-shou-ce/yi-xie-xian-hua.md)
+* [目录](SUMMARY.md)
+* [联系方式](关于/联系方式.md)
+* [如何提交 PR](关于/如何提交PR.md)
+* [贡献指南](CONTRIBUTING.md)
+* [免责声明](关于/免责声明.md)
 
-## 关于新生/基础/入门
+## 知识扫盲
+* [常见缩写速查表](知识扫盲/常见缩写速查表.md)
+* [开发工具相关](知识扫盲/开发工具相关.md)
+* [互联网基础](知识扫盲/互联网基础.md)
+* [编程术语](知识扫盲/编程术语.md)
+* [计算机基础](知识扫盲/计算机基础.md)
+* [数学基础](知识扫盲/数学基础.md)
+* [行业和职业相关](知识扫盲/行业和职业相关.md)
+* [软件生命周期](知识扫盲/软件生命周期.md)
 
-* [入门编程语言](guan-yu-xin-sheng-ji-chu-ru-men/kuai-su-ru-men-bian-cheng-yu-yan.md)
-* [选择 IDE](guan-yu-xin-sheng-ji-chu-ru-men/xuan-ze-ide.md)
-* [AI 编程](guan-yu-xin-sheng-ji-chu-ru-men/ai-bian-cheng.md)
+## 技术栈
+* 快速开始
+    * [选择 IDE](技术栈/快速开始/选择IDE.md)
+    * [Python入门](技术栈/快速开始/Python入门.md)
+    * [C语言入门](技术栈/快速开始/C语言入门.md)
+    * [Git入门](技术栈/快速开始/Git入门.md)
+    * [Markdown入门](技术栈/快速开始/Markdown入门.md)
+    * [学习路线图](技术栈/快速开始/学习路线图.md)
+    * [AI 编程工具](技术栈/快速开始/AI编程工具.md)
+    * [网站推荐](技术栈/快速开始/网站.md)
+* 开发
+    * [简介](技术栈/开发/简介.md)
+    * [类型](技术栈/开发/类型.md)
+    * [步骤](技术栈/开发/步骤.md)
+* 前端
+    * [简介](技术栈/前端/简介.md)
+    * [先导](技术栈/前端/先导.md)
+    * [前端框架](技术栈/前端/前端框架.md)
+* 后端
+    * [简介](技术栈/后端/简介.md)
+    * [后端框架](技术栈/后端/后端框架.md)
+* AI
+    * [先导](技术栈/AI/先导.md)
+    * [框架介绍](技术栈/AI/框架.md)
+    * [学习路线](技术栈/AI/学习路线.md)
+    * [环境搭建](技术栈/AI/环境搭建.md)
+    * [调用大模型](技术栈/AI/调用大模型.md)
+* YOLO
+    * [简介](技术栈/YOLO/简介.md)
+    * [快速开始](技术栈/YOLO/快速开始.md)
+    * [数据集准备](技术栈/YOLO/数据集准备.md)
+    * [模型训练](技术栈/YOLO/模型训练.md)
+    * [模型性能](技术栈/YOLO/模型性能.md)
+    * [模型部署](技术栈/YOLO/模型部署.md)
+* 工具箱
+    * [Cmd](技术栈/工具箱/Cmd.md)
+    * [Git](技术栈/工具箱/Git.md)
+    * [Markdown](技术栈/工具箱/Markdown.md)
+    * [MySQL](技术栈/工具箱/MySQL.md)
+    * [pip](技术栈/工具箱/pip.md)
+    * [Conda](技术栈/工具箱/Conda.md)
+    * [Docker](技术栈/工具箱/Docker.md)
+    * [VS Code高级技巧](技术栈/工具箱/VSCode高级技巧.md)
 
-## 日常学习
+## 竞赛指南
+* [竞赛总览](竞赛指南/竞赛总览.md)
+* 数学与建模
+    * [数学竞赛](竞赛指南/数学与建模/数学竞赛.md)
+    * [数学建模竞赛](竞赛指南/数学与建模/数学建模竞赛.md)
+* 英语竞赛
+    * [英语竞赛](竞赛指南/英语竞赛/英语竞赛.md)
+* 计算机与算法
+    * [蓝桥杯](竞赛指南/计算机与算法/蓝桥杯.md)
+    * [ACM/ICPC](竞赛指南/计算机与算法/ACM-ICPC.md)
+    * [团队天梯赛](竞赛指南/计算机与算法/团队天梯赛.md)
+* 创新创业
+    * [创新创业竞赛](竞赛指南/创新创业/创新创业竞赛.md)
+* 专业应用
+    * [计算机设计大赛](竞赛指南/专业应用/计算机设计大赛.md)
+    * [数据挖掘竞赛](竞赛指南/专业应用/数据挖掘竞赛.md)
 
-* [介绍](ri-chang-xue-xi/jie-shao.md)
-* [培养方案](ri-chang-xue-xi/pei-yang-fang-an.md)
-* [阶段建议](ri-chang-xue-xi/jie-duan-jian-yi.md)
+## 校园生活
+* [培养方案](校园生活/培养方案.md)
+* [综测相关](校园生活/综测相关.md)
+* [奖学金评定](校园生活/奖学金评定.md)
+* [课程表](校园生活/课程表.md)
+* [阶段建议](校园生活/阶段建议.md)
+* [学院简介](校园生活/学院简介.md)
+* [校园指南](校园生活/校园指南.md)
+* [考研指南](校园生活/考研指南.md)
+* [实习指南](校园生活/实习指南.md)
+* [就业指南](校园生活/就业指南.md)
 
-## OI
+## 证书考取
+* [证书考取总览](证书考取/证书考取总览.md)
+* [英语四六级](证书考取/英语四六级.md)
+* [计算机等级考试](证书考取/计算机等级考试.md)
+* [教师资格证](证书考取/教师资格证.md)
+* [普通话证书](证书考取/普通话证书.md)
+* [软考](证书考取/软考.md)
+* [雅思](证书考取/雅思.md)
+* [红帽初级](证书考取/红帽初级证书.md)
 
-* [声明](oi/sheng-ming.md)
-* [OI 比赛一览](oi/oi-bi-sai-yi-lan.md)
-* [团队天梯赛](oi/tuan-dui-tian-ti-sai.md)
-* [蓝桥杯](oi/lan-qiao-bei.md)
-* [OI 环境配置](https://www.luogu.com.cn/article/3lxrdehh)
+## 薅羊毛
+* [GitHub学生认证](薅羊毛/GitHub学生认证.md)
+* [宝塔面板学生认证](薅羊毛/宝塔面板学生认证.md)
+* [阿里云学生认证](薅羊毛/阿里云学生认证.md)
+* [腾讯云学生认证](薅羊毛/腾讯云学生认证.md)
+* [JetBrains学生包](薅羊毛/JetBrains学生包.md)
+* [Microsoft Office学生优惠](薅羊毛/MicrosoftOffice学生优惠.md)
+* [Notion学生优惠](薅羊毛/Notion学生优惠.md)
+* [AutoDesk学生认证](薅羊毛/AutoDesk学生认证.md)
+* [流媒体学生优惠](薅羊毛/流媒体学生优惠.md)
 
-## 开发
+## 大家的话
+* [Freakk](大家的话/Freakk.md)
+* [维护者的话](大家的话/维护者的话.md)
 
-* [简介](kai-fa/jian-jie.md)
-* [前端](kai-fa/qian-duan/README.md)
-  * [简介](kai-fa/qian-duan/jian-jie.md)
-  * [先导](kai-fa/qian-duan/xian-dao.md)
-  * [前端框架](kai-fa/qian-duan/qian-duan-kuang-jia.md)
-* [后端](kai-fa/hou-duan/README.md)
-  * [简介](kai-fa/hou-duan/jian-jie.md)
-  * [后端框架](kai-fa/hou-duan/hou-duan-kuang-jia.md)
+## 历史版本
+* [2025-07-16 GitBook 归档导航](legacy-gitbook-index.md)
 
-## 人工智能
-
-* [先导](ren-gong-zhi-neng/xian-dao.md)
-* [环境搭建](ren-gong-zhi-neng/huan-jing-da-jian.md)
-* [框架](ren-gong-zhi-neng/kuang-jia.md)
-* [大模型的使用](ren-gong-zhi-neng/da-mo-xing.md)
-* [本地部署大模型](ren-gong-zhi-neng/bu-shu-da-mo-xing.md)
-
-## 常用/推荐
-
-* [命令](chang-yong-tui-jian/ming-ling/README.md)
-  * [Git](chang-yong-tui-jian/ming-ling/git.md)
-  * [Markdown](chang-yong-tui-jian/ming-ling/markdown.md)
-  * [MySQL](chang-yong-tui-jian/ming-ling/mysql.md)
-  * [pip](chang-yong-tui-jian/ming-ling/pip.md)
-  * [Conda](chang-yong-tui-jian/ming-ling/conda.md)
-* [工具](chang-yong-tui-jian/gong-ju/README.md)
-  * [Git](chang-yong-tui-jian/gong-ju/git.md)
-  * [命令行](chang-yong-tui-jian/gong-ju/ming-ling-xing.md)
-* [网站](chang-yong-tui-jian/wang-zhan.md)
-
-## 杂项
-
-* [简介](za-xiang/jian-jie.md)
-* [RPA](za-xiang/rpa.md)
-
-## Q\&A
-
-* [关于竞赛中心](q-and-a/guan-yu-jing-sai-zhong-xin.md)
-* [关于竞赛](q-and-a/guan-yu-jing-sai.md)
-* [关于学习](q-and-a/guan-yu-xue-xi.md)
+* [来源与版本](来源与审核说明.md)

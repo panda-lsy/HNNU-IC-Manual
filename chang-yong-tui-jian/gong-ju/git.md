@@ -2,7 +2,7 @@
 
 在 [OI-Wiki](https://oi-wiki.org/tools/git/) 中有对于 Git 的详细介绍，但笔者认为这些介绍过于复杂了，所以在这里简短介绍一下 Git。
 
-> Git 可以在集成了 Git 的 IDE 中使用，也可以在命令行中使用。对于命令行的使用可以参考：[命令行](../../Common/Tool/Command-Line.md)
+> Git 可以在集成了 Git 的 IDE 中使用，也可以在命令行中使用。对于命令行的使用可以参考：[命令行](../../技术栈/工具箱/Cmd.md)
 
 ## Git 简介
 
@@ -23,7 +23,7 @@ Git 是一个分布式版本控制系统，广泛用于源代码管理和协作�
 * `git branch`：查看或管理分支。
 * `git merge <branch>`：合并指定分支到当前分支。
 
-> 详细的用法可以参考[Git 的常用命令](../../Common/Command/Git.md)
+> 详细的用法可以参考[Git 的常用命令](../../技术栈/工具箱/Git.md)
 
 ### Git 与 GitHub
 
