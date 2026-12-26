@@ -1,6 +1,10 @@
 # Notion 教育计划：个人笔记与小组协作
 
+## 个人教育权益与学习场景
+
 把课程笔记、作业截止日期和参考文献放进同一个 Notion 工作区，用个人教育计划就够了。按 [Notion 教育计划说明](https://www.notion.com/help/notion-for-education)，它面向符合条件的高校师生，每个个人工作区 **1 名成员、最多 100 位访客、10 GB 附件总空间、30 天页面历史**。小组同学只需要协作一份作业时，可以邀请为该页面的访客。
+
+## 申请与年审
 
 1. 用学校邮箱作 Notion 账号的**主邮箱**。Notion 参照 WHED 高等教育机构名录，海师的条目为 [Hainan Normal University / Hainan Shifan Daxue](https://whed.net/institutions/IAU-006939)。
 2. 在网页版或桌面端打开自己的单成员工作区，在设置中选择升级方案，再选免费教育计划。每个学校邮箱对应一个教育工作区。

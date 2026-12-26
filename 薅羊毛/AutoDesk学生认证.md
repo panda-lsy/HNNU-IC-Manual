@@ -1,6 +1,10 @@
 # Autodesk 学生认证：按课程挑软件
 
+## 适合课程的产品
+
 画工程图用 AutoCAD，三维动画课可以选 Maya，建筑建模常用 Revit。打开 [Autodesk 中国教育产品目录](https://www.autodesk.com.cn/education/edu-software/overview)，先按课程需要找产品，再申请教育访问权限。
+
+## 申请与续期
 
 1. 登录 Autodesk 账号，选择学生身份，按学校学籍登记填写姓名和学校。
 2. 在合格教育机构就读且达到所在地最低年龄的学生可以申请。按验证页面提示提交在读材料；若老师已把产品分配给你，则从邀请进入。
