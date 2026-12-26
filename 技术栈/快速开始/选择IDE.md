@@ -120,16 +120,16 @@ VS Code 是目前最受欢迎的代码编辑器，支持几乎所有语言和框
 
 ### JavaScript/TypeScript
 - **VS Code**（首选，强烈推荐）
-- **WebStorm**（JetBrains 出品，付费）
+- **WebStorm**（非商业学习可免费使用）
 
 ### Go
 - **VS Code** + Go 扩展（推荐）
-- **GoLand**（JetBrains 出品，付费）
+- **GoLand**（学生可申请[教育许可](../../薅羊毛/JetBrains学生包.md)）
 
 ### C#
 - **Visual Studio**（首选）
 - **VS Code** + C# 扩展
-- **JetBrains Rider**（跨平台，付费）
+- **JetBrains Rider**（跨平台，非商业学习可免费使用）
 
 ## 按场景选择 IDE
 
@@ -154,7 +154,7 @@ VS Code 是目前最受欢迎的代码编辑器，支持几乎所有语言和框
 ### 算法竞赛
 - **Dev-C++**（简单快速）
 - **VS Code**（功能更强）
-- **CLion**（付费，专业）
+- **CLion**（适合 C/C++ 项目，非商业学习可免费使用）
 
 ### 移动开发
 - **Android Studio**（Android）

@@ -29,7 +29,7 @@ git remote add upstream https://github.com/panda-lsy/HNNU-IC-Manual.git
 git remote -v
 ```
 
-若已存在名为 upstream 的远端，先检查地址；仅当它不是当前项目时执行 `git remote set-url upstream https://github.com/panda-lsy/HNNU-IC-Manual.git`。不要将历史上游仓库误选为本项目的贡献目标。
+若已存在名为 upstream 的远端，先检查地址；仅当它不是当前项目时执行 `git remote set-url upstream https://github.com/panda-lsy/HNNU-IC-Manual.git`。贡献目标固定为当前仓库。
 
 ### **4. 创建新分支**
 
@@ -40,7 +40,7 @@ git merge --ff-only upstream/main
 git switch -c docs/update-handbook
 ```
 
-如快进失败，先检查自己 main 上的修改，不要强制重置或覆盖。
+如快进失败，先检查并保存自己 main 上的修改，再通过正常合并解决。
 
 ### **5. 修改代码并提交**
 
@@ -53,7 +53,7 @@ git add -- "技术栈/快速开始/Python入门.md"
 git commit -m "docs: 补充 Python 入门示例"
 ```
 
-不要提交个人敏感资料、账号密钥、未授权课件或旧私人历史文件。
+提交范围为已获公开许可的文章、图片与课件；账号凭据使用本地配置，个人资料使用合适的脱敏版本。
 
 ### **6. 推送分支到你的 Fork**
 
@@ -64,7 +64,7 @@ git push -u origin docs/update-handbook
 ### **7. 创建 Pull Request**
 
 1. 在自己 Fork 的分支页面点击 **Compare & pull request**，或打开 [当前仓库的 Pull Requests](https://github.com/panda-lsy/HNNU-IC-Manual/pulls)。
-2. 在 **Compare across forks** 中确认 **base repository = panda-lsy/HNNU-IC-Manual、base = main**，**head repository = 你的 Fork、compare = docs/update-handbook**。尤其注意不要误选历史上游仓库。
+2. 在 **Compare across forks** 中确认 **base repository = panda-lsy/HNNU-IC-Manual、base = main**，**head repository = 你的 Fork、compare = docs/update-handbook**。以当前仓库作为合并目标。
 3. 写明修改内容、原因、适用学年和资料来源；如有截图请检查可公开性。
 4. 点击 **Create pull request**。
 
@@ -88,6 +88,6 @@ git push origin docs/update-handbook
 ### **关键注意事项**
 
 - 一个 PR 尽量只处理一个主题，保留原作者署名及可核验出处。
-- 现行文档目录与文件名使用中文，历史内容统一归入 `历史归档/`，不要另建拼音冗余目录。
+- 现行文档目录与文件名使用中文，历史内容统一归入 `历史归档/`。
 - 提交前可运行 `git status`、`git diff --check`，确认 CI 检查成功。
 - 有疑问请在 [Issues](https://github.com/panda-lsy/HNNU-IC-Manual/issues) 或 PR 评论中交流。

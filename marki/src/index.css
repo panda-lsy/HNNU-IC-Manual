@@ -145,3 +145,6 @@ body:hover::-webkit-scrollbar-thumb {
 .cell-align-left{text-align:left}.cell-align-center{text-align:center}.cell-align-right{text-align:right}
 
 @media(max-width:767px){.marki-search-results{position:fixed;top:54px;left:12px;right:12px;width:auto;max-height:60vh}}
+
+.markdown-body .anchor-alias{display:block;height:0;scroll-margin-top:1rem}
+.markdown-body th,.markdown-body td{vertical-align:top}

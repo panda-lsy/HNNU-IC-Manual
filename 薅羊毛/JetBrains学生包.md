@@ -1,47 +1,9 @@
-# JetBrains 学生包
+# JetBrains 学生包：上课用哪一款 IDE？
 
-## 免费权益
+写 Java 可以用 IntelliJ IDEA，写 Python 用 PyCharm，数据库实验用 DataGrip。需要这些工具的专业功能时，[JetBrains Student Pack](https://www.jetbrains.com.cn/academy/student-pack/) 把它们放在同一份免费教育许可里，适合课程作业和学术研究。
 
-通过学生认证后，可**免费使用**所有 JetBrains 专业开发工具：
+**申请办法。** 在官网选择 Student Pack，登录自己的 JetBrains Account。官网列出的验证途径包括大学邮箱、ISIC/ITIC 卡和已获批的 GitHub Student Developer Pack，任选适合自己的途径。海师邮箱使用「学号@hainnu.edu.cn」，可先选择大学邮箱验证。
 
-- **IntelliJ IDEA** - Java 开发
-- **PyCharm** - Python 开发
-- **WebStorm** - Web 前端开发
-- **PhpStorm** - PHP 开发
-- **CLion** - C/C++ 开发
-- **DataGrip** - 数据库管理
-- **AppCode** - iOS/macOS 开发
-- **GoLand** - Go 语言开发
-- **RubyMine** - Ruby 开发
+**开通与续期。** 审核通过后，在需要的 IDE 中登录同一个账号即可激活。学生许可按年续签，适用范围是非商业教育用途。临近到期时可从 JetBrains Account 续签，也可使用官方提前两周发来的续订邮件。已经有开发包的同学可以从 [GitHub Education](GitHub学生认证.md) 接过来。
 
-## 申请条件
-
-- ✅ **在校学生**（正规教育机构）
-- ✅ **教育邮箱**（.edu 邮箱）
-- ✅ **学生证明文件**（学生证、录取通知书等）
-
-## 申请步骤
-
-1. 访问 [JetBrains Student Pack](https://www.jetbrains.com.cn/academy/student-pack/)
-2. 点击"申请 Student Pack"
-3. 使用教育邮箱注册账号
-4. 上传学生证明文件
-5. 等待审核（通常 1-3 个工作日）
-6. 审核通过后即可下载使用
-
-## 使用时长
-
-- **有效期**：1 年
-- **续期**：每年需重新认证
-
-## 实用建议
-
-- 适合计算机专业学生
-- 用于课程学习、项目开发
-- 准备竞赛和面试
-- 搭建个人项目
-
-## 相关资源
-
-- [JetBrains Student Pack 官网](https://www.jetbrains.com.cn/academy/student-pack/)
-- [JetBrains 学生包介绍](https://blog.jetbrains.com/zh-hans/education/2025/08/21/jetbrains-student-pack/)
+核对日期：2026 年 12 月 26 日。

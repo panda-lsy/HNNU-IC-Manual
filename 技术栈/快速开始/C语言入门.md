@@ -51,7 +51,7 @@ sudo apt install build-essential gdb  # Ubuntu/Debian
 
 **其他选择：**
 - Visual Studio（Windows，功能最强大）
-- CLion（JetBrains 出品，收费）
+- [CLion](https://blog.jetbrains.com/clion/2025/05/clion-is-now-free-for-non-commercial-use/)（非商业学习可免费使用）
 - Code::Blocks（免费，跨平台）
 
 ## 基础语法

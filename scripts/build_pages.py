@@ -20,7 +20,31 @@ DOCS = MANIFEST["documents"]
 ASSETS = MANIFEST["assets"]
 DOMAIN = MANIFEST["custom_domain"]
 ALIASES = MANIFEST.get("aliases", {})
+HEADING_ALIASES = MANIFEST.get("heading_aliases", {})
 ARCHIVE_INDEX = MANIFEST.get("archive_index", "legacy-gitbook-index.md")
+
+def markdown_renderer() -> MarkdownIt:
+    """Support the GitBook table line-break syntax without enabling raw HTML.
+
+    The inline parser sees only the exact attribute-free br token, after normal
+    escapes, backticks and links have been handled. Other HTML remains escaped.
+    """
+    md = MarkdownIt("default", {"html": False, "linkify": False, "typographer": False}).enable("table")
+    br = re.compile(r"<br[ \t]*/?>", re.IGNORECASE)
+
+    def safe_break(state, silent):
+        if state.src[state.pos:state.pos+1] != "<":
+            return False
+        match = br.match(state.src, state.pos, state.posMax)
+        if not match:
+            return False
+        if not silent:
+            state.push("hardbreak", "br", 0)
+        state.pos = match.end()
+        return True
+
+    md.inline.ruler.before("html_inline", "safe_gitbook_line_break", safe_break)
+    return md
 
 def safe_path(base: Path, rel: str) -> Path:
     p = base / rel
@@ -71,7 +95,9 @@ def build(output: Path):
             raise RuntimeError("Duplicate source")
         mapper[a["source"]] = a["output"]
         write(output, a["output"], raw)
-    md = MarkdownIt("default", {"html": False, "linkify": False, "typographer": False}).enable("table")
+    md = markdown_renderer()
+    if not set(HEADING_ALIASES) <= set(DOCS):
+        raise RuntimeError("Unknown document in heading aliases")
     soups = {}
     titles = {}
     hids = {}
@@ -93,6 +119,20 @@ def build(output: Path):
             id_ = base if seq[base] == 1 else f"{base}-{seq[base]-1}"
             tag["id"] = id_
             ids.add(id_)
+        # Preserve previously published deep anchors after a policy rewrite.
+        # Only reviewed, manifest-defined aliases to an existing heading are emitted.
+        for old_id, target in HEADING_ALIASES.get(p, {}).items():
+            if (not old_id or slug(old_id) != old_id or old_id in {"main", "sidebar", "menu-toggle", "search-input"}
+                or target not in ids):
+                raise RuntimeError("Invalid historical heading alias: " + p)
+            if old_id in ids:
+                if old_id != target:
+                    raise RuntimeError("Historical heading alias collision: " + p)
+                continue
+            heading = h.find(id=target)
+            marker = h.new_tag("span", id=old_id, attrs={"class":"anchor-alias"})
+            heading.insert_before(marker)
+            ids.add(old_id)
         hids[p] = ids
         soups[p] = h
     groups = []
@@ -168,7 +208,7 @@ def build(output: Path):
 <div class="top-actions"><a href="{relative(q, mapper['SUMMARY.md'])}">全部目录</a><a href="https://github.com/panda-lsy/HNNU-IC-Manual" rel="noopener noreferrer">GitHub</a></div></header>
 <div id="nav-shade" class="nav-shade" aria-hidden="true"></div><div class="layout"><aside id="sidebar" class="sidebar"><h2>手册导航</h2>{''.join(navs)}</aside>
 <main id="main"><article class="content"><div class="crumb"><a href="{root_path}">首页</a> / {section}</div>{content}
-<footer>HNNU-Wiki · 学生社区维护，非学校官方站点。保留 <a href="{relative(q, mapper['LICENSE'])}">MIT 许可证</a> · <a href="{relative(q, mapper['来源与审核说明.md'])}">来源与版本</a></footer></article></main></div></body></html>"""
+<footer>HNNU-Wiki · 海师学生社区共建的开放学习手册。 <a href="{relative(q, mapper['LICENSE'])}">MIT 许可证</a> · <a href="{relative(q, mapper['来源与审核说明.md'])}">来源与版本</a></footer></article></main></div></body></html>"""
         write(output, q, doc)
         preview[p] = q
     if missing:
@@ -179,7 +219,7 @@ def build(output: Path):
     search = []
     for p in active:
         text = soups[p].get_text(" ", strip=True)
-        search.append({"url": quote(preview[p], safe="/._-~"), "title": titles[p], "text": re.sub(r"\s+", " ", text)[:16000]})
+        search.append({"url": quote(preview[p], safe="/._-~"), "title": titles[p], "text": re.sub(r"\s+", " ", text)})
     write(output, "search-index.json", json.dumps(search, ensure_ascii=False, separators=(",", ":")))
     for f in ("site.css", "site.js"):
         write(output, "assets/"+f, safe_path(ROOT,"pages/assets/"+f).read_bytes())

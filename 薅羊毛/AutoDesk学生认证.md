@@ -1,54 +1,11 @@
-# AutoDesk 学生认证
+# Autodesk 学生认证：按课程挑软件
 
-## 免费软件
+画工程图用 AutoCAD，三维动画课可以选 Maya，建筑建模常用 Revit。打开 [Autodesk 中国教育产品目录](https://www.autodesk.com.cn/education/edu-software/overview)，先按课程需要找产品，再申请教育访问权限。
 
-通过学生认证后，可**免费使用**以下软件：
+1. 登录 Autodesk 账号，选择学生身份，按学校学籍登记填写姓名和学校。
+2. 在合格教育机构就读且达到所在地最低年龄的学生可以申请。按验证页面提示提交在读材料；若老师已把产品分配给你，则从邀请进入。
+3. 获批后在产品页取得软件，按账号提示安装。教育许可供个人学习、课程和研究使用，有效期一年；仍符合身份条件时可逐年续展。
 
-- **AutoCAD** - 计算机辅助设计
-- **Maya** - 3D 动画和建模
-- **3ds Max** - 3D 建模和渲染
-- **Revit** - 建筑信息模型
-- **Fusion 360** - CAD/CAM/CAE 软件
-- **Inventor** - 机械设计
-- **SketchBook Pro** - 绘图和设计
+已安装软件的同学可以在教育产品页查看到期日，按[续展说明](https://www.autodesk.com.cn/support/account/education/admin/renew)延长访问。第一次遇到学校名称或材料验证问题，可查[教育社区帮助](https://www.autodesk.com.cn/education/support)。
 
-## 申请条件
-
-- ✅ **在校学生**（至少 13 岁以上）
-- ✅ **注册并验证学生身份**
-- ✅ **每年需要重新认证**
-
-## 申请步骤
-
-1. 访问 [AutoDesk 教育社区](https://www.autodesk.com.cn/education/edu-software/overview)
-2. 创建账号并选择学生身份
-3. 提供学生证明文件（学生证、录取通知书等）
-4. 等待审核通过
-5. 下载并激活软件
-
-## 适用专业
-
-- **建筑学** - Revit、AutoCAD
-- **工业设计** - Fusion 360、Inventor
-- **动画专业** - Maya、3ds Max
-- **机械工程** - Inventor、Fusion 360
-- **产品设计** - Fusion 360、SketchBook Pro
-
-## 使用建议
-
-- 课程学习和作业
-- 毕业设计和项目
-- 技能提升和作品集
-- 参加设计竞赛
-
-## 注意事项
-
-- ⚠️ 需要每年重新认证
-- ⚠️ 毕业后无法继续使用
-- ⚠️ 不能用于商业用途
-- ⚠️ 产品仅供学习使用
-
-## 相关资源
-
-- [AutoDesk 教育社区](https://www.autodesk.com.cn/education/edu-software/overview)
-- [AutoDesk 学生认证](https://www.autodesk.com.cn/education/edu-software/eligibility)
+核对日期：2026 年 12 月 26 日。

@@ -32,6 +32,7 @@ jobs:
         working-directory: marki
       - run: npm run build
         working-directory: marki
+      - run: python scripts/test_markdown_render.py
       - run: python scripts/build_marki_pages.py --output _site
       - run: python scripts/test_marki_pages.py --output _site
       - uses: actions/upload-pages-artifact@v4

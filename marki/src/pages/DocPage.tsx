@@ -61,7 +61,7 @@ export const DocPage=()=>{
           {previous&&<Link className="rounded-lg border border-border p-3 hover:bg-surface" to={documentRoute(previous.path)}><span className="flex items-center gap-1 text-xs text-gray-500"><ChevronLeft size={15}/>上一页</span><strong>{previous.title}</strong></Link>}
           {next&&<Link className="rounded-lg border border-border p-3 hover:bg-surface" to={documentRoute(next.path)}><span className="flex items-center gap-1 text-xs text-gray-500">下一页<ChevronRight size={15}/></span><strong>{next.title}</strong></Link>}
         </div>}
-        <footer className="mt-10 pt-5 border-t border-border text-sm text-gray-500">学生社区维护，非学校官方站点。<a className="text-primary" href="/LICENSE.txt">内容许可</a> · <a className="text-primary" href="/marki-license.txt">Marki 许可和来源</a></footer>
+        <footer className="mt-10 pt-5 border-t border-border text-sm text-gray-500">海师学生社区共建的开放学习手册。<a className="text-primary" href="/LICENSE.txt">内容许可</a> · <a className="text-primary" href="/marki-license.txt">Marki 许可和来源</a></footer>
       </article>
     </div>
     <TableOfContents headings={doc.headings} onSelect={jump}/>

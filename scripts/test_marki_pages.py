@@ -8,7 +8,7 @@ import hashlib
 import json
 import re
 
-from build_pages import ROOT, DOCS, ASSETS, ALIASES, MANIFEST, to_html
+from build_pages import ROOT, DOCS, ASSETS, ALIASES, MANIFEST, HEADING_ALIASES, to_html
 
 def check(output:Path):
     def get(rel):return json.loads((output/rel).read_text(encoding="utf-8"))
@@ -47,9 +47,16 @@ def check(output:Path):
         for x in legacy.select(":scope > .crumb,:scope > footer"):x.decompose()
         frag=BeautifulSoup(data["content"],"html.parser")
         assert frag.get_text(" ",strip=True)==legacy.get_text(" ",strip=True),p
-        ids={x["id"] for x in frag.select("h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]")}
-        assert ids=={x["id"] for x in legacy.select("h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]")}
+        selector="h1[id],h2[id],h3[id],h4[id],h5[id],h6[id],span.anchor-alias[id]"
+        ids={x["id"] for x in frag.select(selector)}
+        assert ids=={x["id"] for x in legacy.select(selector)}
+        for old_id,target in HEADING_ALIASES.get(p,{}).items():
+            assert old_id in ids and target in ids
+            if old_id!=target: assert frag.find(id=old_id).get("class")==["anchor-alias"]
         assert not frag.select("script,iframe,form,object,embed,svg,math,style")
+        for node in frag.find_all(string=True):
+            if not node.find_parent(["pre","code"]):
+                assert not re.search(r"<\/?(?:br|table|thead|tbody|tr|th|td|div)(?:\s[^<>]*?)?\s*/?>",str(node),re.I),p
         assert all(not any(k.lower().startswith("on") or k in {"style","srcset"} for k in t.attrs)
                    for t in frag.find_all(True))
         fragments["/"+p]=(frag,ids)
