@@ -8,7 +8,7 @@ import hashlib
 import json
 import re
 
-from build_pages import ROOT, DOCS, ASSETS, MANIFEST, to_html
+from build_pages import ROOT, DOCS, ASSETS, ALIASES, MANIFEST, to_html
 
 def check(output:Path):
     def get(rel):return json.loads((output/rel).read_text(encoding="utf-8"))
@@ -54,6 +54,16 @@ def check(output:Path):
                    for t in frag.find_all(True))
         fragments["/"+p]=(frag,ids)
         assert (output/("view/"+p+"/index.html")).read_bytes()==(output/"index.html").read_bytes()
+    assert index.get("aliases",{})=={"/"+old:"/"+current for old,current in ALIASES.items()}
+    for old,current in ALIASES.items():
+        old_page=BeautifulSoup((output/to_html(old)).read_text(encoding="utf-8"),"html.parser").select_one("main article.content")
+        new_page=BeautifulSoup((output/to_html(current)).read_text(encoding="utf-8"),"html.parser").select_one("main article.content")
+        for el in (old_page,new_page):
+            for t in el.select(":scope > .crumb,:scope > footer"):t.decompose()
+        assert old_page.get_text(" ",strip=True)==new_page.get_text(" ",strip=True),old
+        assert {t["id"] for t in old_page.select("[id]")}=={t["id"] for t in new_page.select("[id]")},old
+        assert (output/("view/"+old+"/index.html")).read_bytes()==(output/"index.html").read_bytes()
+        assert not (output/old).is_file()
     fingerprint_hash=hashlib.sha256("".join(p+"\0"+h+"\n" for p,h in sorted(fingerprint)).encode("utf-8")).hexdigest()
     assert fingerprint_hash==release["approved_source_sha256"]
     for path,(frag,_) in fragments.items():
@@ -88,7 +98,7 @@ def check(output:Path):
     assert (output/"marki-license.txt").is_file() and (output/"LICENSE.txt").is_file()
     print(json.dumps({"equivalent_documents":len(DOCS),"exact_asset_hashes":len(ASSETS),
                       "nav":len(nav),"fulltext_index":len(search),"checked_fragment_references":count,
-                      "route_aliases":len(DOCS),"excluded_paths":len(denied),"source_fingerprint":fingerprint_hash,
+                      "route_aliases":len(DOCS)+len(ALIASES),"legacy_routes":len(ALIASES),"excluded_paths":len(denied),"source_fingerprint":fingerprint_hash,
                       "security_gate":"PASS"},ensure_ascii=False))
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

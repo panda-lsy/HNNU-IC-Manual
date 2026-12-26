@@ -5,7 +5,7 @@
 - [阅读目录](SUMMARY.md)
 - [贡献指南](CONTRIBUTING.md)
 - [复活计划与维护说明](大家的话/维护者的话.md)
-- [历史 GitBook 导航](legacy-gitbook-index.md)
+- [历史 GitBook 导航](历史归档/目录.md)
 - [来源与版本](来源与审核说明.md)
 
 ## 贡献与传承

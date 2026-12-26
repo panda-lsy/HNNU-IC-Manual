@@ -17,7 +17,7 @@ import posixpath
 import re
 import subprocess
 
-from build_pages import ROOT, MANIFEST, DOCS, ASSETS, build as build_classic, safe_path, to_html, write
+from build_pages import ROOT, MANIFEST, DOCS, ASSETS, ALIASES, build as build_classic, safe_path, to_html, write
 
 ROOT_LICENSE = ROOT / "marki" / "MARKI-LICENSE.txt"
 FRONTEND = ROOT / "marki" / "dist"
@@ -103,7 +103,7 @@ def build(output:Path):
     revision=os.environ.get("GITHUB_SHA") or subprocess.check_output(
         ["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
     state={"revision":revision,"marki_revision":MARKI_REVISION,
-           "navigation":nav,"documents":{},"search":searches,"assets":[absolute(a) for a in sorted(assetmap)]}
+           "navigation":nav,"documents":{},"aliases":{"/"+old:"/"+new for old,new in sorted(ALIASES.items())},"search":searches,"assets":[absolute(a) for a in sorted(assetmap)]}
     emitted=set()
     def emit(rel,data):
         if rel in emitted:
@@ -177,14 +177,14 @@ def build(output:Path):
         emit(rel,safe_path(FRONTEND,rel).read_bytes())
     # Known /view aliases (older Marki URLs) are actual directories, not an
     # arbitrary sitewide catch-all. Their static shell normalizes to a hash route.
-    for p in DOCS:
+    for p in [*DOCS,*ALIASES]:
         emit("view/"+p+"/index.html",shell)
     src_hash=hashlib.sha256("".join(p+"\0"+h+"\n" for p,h in sorted(source_manifest)).encode("utf-8")).hexdigest()
     release=json.loads((output/"release.json").read_text(encoding="utf-8"))
     release.update({"frontend":"Marki","marki_revision":MARKI_REVISION,
                     "approved_source_sha256":src_hash,"marki_navigation_entries":len(nav_paths),
                     "marki_documents":len(state["documents"]),"classic_articles":len(DOCS),
-                    "marki_search_entries":len(searches)})
+                    "marki_search_entries":len(searches),"legacy_routes":len(ALIASES)})
     write(output,"release.json",stringify(release)+"\n")
     actual={p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}
     if actual!=classic_artifacts|emitted:
@@ -193,7 +193,7 @@ def build(output:Path):
            x.startswith((".git/","marki/","scripts/","pages/","image/","日常/uploads/")) for x in actual):
         raise RuntimeError("Raw source/private path exposed")
     print(stringify({"frontend":"Marki","marki_documents":len(state["documents"]),
-                     "marki_navigation_entries":len(nav_paths),"marki_search_entries":len(searches),
+                     "marki_navigation_entries":len(nav_paths),"marki_search_entries":len(searches),"legacy_routes":len(ALIASES),
                      "reviewed_assets":len(ASSETS),"static_articles":len(DOCS),"artifact_files":len(actual),
                      "approved_source_sha256":src_hash,**counts}))
 

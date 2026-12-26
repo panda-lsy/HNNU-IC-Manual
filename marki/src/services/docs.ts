@@ -1,5 +1,5 @@
 import type { DocContent, NavItem, SearchEntry, SearchResult } from '../types';
-type Index = { navigation: NavItem[]; documents: Record<string, string>; search: SearchEntry[]; revision: string; assets: string[] };
+type Index = { navigation: NavItem[]; documents: Record<string, string>; aliases?: Record<string,string>; search: SearchEntry[]; revision: string; assets: string[] };
 let cached: Promise<Index> | undefined;
 export function loadIndex(): Promise<Index> {
   return cached ||= fetch('/marki-data/index.json', { credentials: 'omit' }).then(async r => {
@@ -15,8 +15,12 @@ export async function loadDocument(path: string): Promise<DocContent | null> {
   const index = await loadIndex();
   const normalized = path.startsWith('/') ? path : '/' + path;
   // A path is never interpolated into a request: only index-approved, fixed-length identifiers.
-  const key = Object.hasOwn(index.documents, normalized) ? normalized
-    : (!normalized.endsWith('.md') && Object.hasOwn(index.documents, normalized + '.md') ? normalized + '.md' : '');
+  const lookup = (p:string):string => {
+    if(Object.hasOwn(index.documents,p)) return p;
+    const target = index.aliases && Object.hasOwn(index.aliases,p) ? index.aliases[p] : '';
+    return target && Object.hasOwn(index.documents,target) ? target : '';
+  };
+  const key = lookup(normalized) || (!normalized.endsWith('.md') ? lookup(normalized + '.md') : '');
   const id = key && index.documents[key];
   if (!id || !/^[a-f0-9]{64}$/.test(id)) return null;
   const r = await fetch('/marki-data/documents/' + id + '.json', { credentials: 'omit' });

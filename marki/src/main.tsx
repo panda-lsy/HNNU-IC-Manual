@@ -7,11 +7,11 @@ import { documentRoute } from './services/docs';
 
 // Only emitted, manifest-listed /view aliases serve this shell. Convert their URLs
 // to shareable hash routes (GitHub Pages needs no catch-all server rewrite).
-const {pathname, hash} = window.location;
+const {pathname, hash, search} = window.location;
 if (pathname.startsWith('/view/')) {
   try {
     const path = decodeURIComponent(pathname.slice(5).replace(/\/$/, ''));
-    const anchor = hash ? decodeURIComponent(hash.slice(1)) : undefined;
+    const anchor = hash ? decodeURIComponent(hash.slice(1)) : (new URLSearchParams(search).get("anchor") || undefined);
     window.history.replaceState(null, '', '/#' + documentRoute(path, anchor));
   } catch { window.history.replaceState(null, '', '/'); }
 } else if (hash && !hash.startsWith('#/')) {

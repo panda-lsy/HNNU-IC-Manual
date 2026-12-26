@@ -19,6 +19,8 @@ MANIFEST = json.loads((ROOT / "site-manifest.json").read_text(encoding="utf-8"))
 DOCS = MANIFEST["documents"]
 ASSETS = MANIFEST["assets"]
 DOMAIN = MANIFEST["custom_domain"]
+ALIASES = MANIFEST.get("aliases", {})
+ARCHIVE_INDEX = MANIFEST.get("archive_index", "legacy-gitbook-index.md")
 
 def safe_path(base: Path, rel: str) -> Path:
     p = base / rel
@@ -173,7 +175,7 @@ def build(output: Path):
         raise RuntimeError("Broken or unreviewed links: " + repr(missing[:16]))
     # Search index only active current articles, not duplicate GitBook legacy pages or historical material.
     nav_paths = list(dict.fromkeys([p for _, entries in groups for _, p, _ in entries]))
-    active = [p for p in nav_paths if p in DOCS and p != "legacy-gitbook-index.md"]
+    active = [p for p in nav_paths if p in DOCS and p != ARCHIVE_INDEX]
     search = []
     for p in active:
         text = soups[p].get_text(" ", strip=True)
@@ -186,7 +188,34 @@ def build(output: Path):
     write(output, "CNAME", DOMAIN+"\n")
     write(output, ".nojekyll", b"")
     write(output, "404.html", '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>页面不存在 · HNNU-Wiki</title><body style="font-family:system-ui;margin:48px"><h1>没有找到该页面</h1><p>旧页面可能已迁移，返回手册目录查找。</p><a href="https://'+DOMAIN+'/">首页</a></body></html>')
-    expected=set(mapper.values())|{"search-index.json","assets/site.css","assets/site.js","release.json","CNAME",".nojekyll","404.html"}
+    # Historical names are compatibility URLs, not duplicate Markdown sources.
+    # Rebase all relative links and resources from the canonical article location
+    # to the old rendered path so existing bookmarks, anchors and PDFs still work.
+    if set(ALIASES) & set(DOCS) or not set(ALIASES.values()) <= set(DOCS):
+        raise RuntimeError("Invalid legacy paths")
+    old_outputs = set()
+    for old, current in ALIASES.items():
+        if not old.endswith(".md") or ".." in Path(old).parts or Path(old).is_absolute():
+            raise RuntimeError("Unsafe legacy route")
+        old_html, current_html = to_html(old), mapper[current]
+        if old_html in mapper.values() or old_html in old_outputs:
+            raise RuntimeError("Duplicate legacy output")
+        old_outputs.add(old_html)
+        complete = BeautifulSoup((output / current_html).read_text(encoding="utf-8"), "html.parser")
+        for name, attr in [("a","href"),("img","src"),("link","href"),("script","src")]:
+            for element in complete.select(name + "[" + attr + "]"):
+                raw = element[attr]; url = urlsplit(raw)
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(current_html), unquote(url.path)))
+                if target.startswith("../") or not (output / target).is_file():
+                    raise RuntimeError("Missing legacy alias target")
+                element[attr] = relative(old_html, target) + ("?" + url.query if url.query else "") + ("#" + url.fragment if url.fragment else "")
+        complete.body["data-root"] = relative(old_html, "index.html")[:-len("index.html")]
+        canonical = complete.new_tag("link", rel="canonical", href="https://" + DOMAIN + "/" + quote(current_html,safe="/-._~"))
+        complete.head.append(canonical)
+        write(output, old_html, str(complete))
+    expected=set(mapper.values())|old_outputs|{"search-index.json","assets/site.css","assets/site.js","release.json","CNAME",".nojekyll","404.html"}
     actual={x.relative_to(output).as_posix() for x in output.rglob("*") if x.is_file()}
     if expected!=actual:
         raise RuntimeError("artifact allowlist mismatch")
@@ -205,7 +234,7 @@ def build(output: Path):
                 if not p.is_relative_to(output.resolve()) or not p.is_file():
                     raise RuntimeError("built local reference missing "+f.name)
                 full_count+=1
-    print(json.dumps({"pages":len(DOCS),"search_entries":len(search),"reviewed_assets":len(ASSETS),"artifact_files":len(actual),"verified_local_references":full_count,**counts},ensure_ascii=False))
+    print(json.dumps({"pages":len(DOCS),"search_entries":len(search),"reviewed_assets":len(ASSETS),"legacy_html_aliases":len(old_outputs),"artifact_files":len(actual),"verified_local_references":full_count,**counts},ensure_ascii=False))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

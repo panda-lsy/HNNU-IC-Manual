@@ -11,7 +11,7 @@ snapshots, preserving the old static HTML pages and the existing search corpus.
 No GitHub token, direct Raw/API dependency, raw Markdown or private history is
 included in the artifact. Browser rendering additionally uses DOMPurify.
 The root opens Marki; old article .html URLs remain accessible, /classic.html
-offers the classic homepage, and manifest-listed /view/... aliases convert to
+offers the classic homepage, and manifest-listed historical Chinese/legacy /view/... aliases convert to
 shareable hash routes. No admin/editor is exposed.
 
 Local reproduction from committed source:
