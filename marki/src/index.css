@@ -148,3 +148,5 @@ body:hover::-webkit-scrollbar-thumb {
 
 .markdown-body .anchor-alias{display:block;height:0;scroll-margin-top:1rem}
 .markdown-body th,.markdown-body td{vertical-align:top}
+
+.markdown-body th:first-child,.markdown-body td:first-child{min-width:6em}
